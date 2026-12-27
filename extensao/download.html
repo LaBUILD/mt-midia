@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>mt.Midia</title><link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 24px; max-width: none; }
+  h1 { font-size: 20px; margin-bottom: 16px; }
+  label.field { margin: 0 0 16px; }
+  label.field > span, legend { font-weight: 500; }
+  select, input[type=text], input[type=number] { height: 40px; padding: 0 10px; border-radius: 8px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  legend { padding: 0; margin-bottom: 4px; }
+  fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; }
+  fieldset input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: CanvasText; }
+  input.inline[type=text] { flex: 1; min-width: 0; height: 32px; }
+  img.preview { width: 100%; height: 176px; max-height: none; object-fit: cover; margin-bottom: 16px; border-radius: 12px; background: #8882; }
+  img.preview.inteira { object-fit: contain; }
+  button.primary { min-height: 44px; border-radius: 10px; font-size: 15px; }
+</style></head>
+<body>
+  <h1><img src="icons/48.png" alt=""><span id="title">mt.Midia</span></h1>
+  <img id="preview" class="preview" alt="Prévia da mídia clicada" hidden>
+  <label class="field"><span>Formato</span>
+    <select id="format"><option value="mp4">MP4 (vídeo)</option><option value="mp3">MP3 (só o áudio)</option><option value="gif">GIF (animação)</option><option value="png">PNG (imagem do quadro)</option></select>
+  </label>
+  <div id="warn" class="warn" hidden></div>
+  <button id="enableNative" hidden>Configurar suporte ao YouTube</button>
+  <label class="field" id="sourceBox" hidden><span>Qual vídeo</span><select id="source"></select></label>
+  <label class="field" id="qualityBox" hidden><span>Qualidade</span><select id="quality"></select></label>
+  <label class="field" id="bitrateBox" hidden><span>Qualidade do MP3</span>
+    <select id="bitrate"><option value="320">320 kbps</option><option value="192" selected>192 kbps</option><option value="128">128 kbps</option></select>
+  </label>
+  <div id="gifBox" hidden>
+    <div class="row">
+      <label class="field"><span>Início (s)</span><input id="start" type="number" min="0" step="0.1"></label>
+      <label class="field"><span>Duração (s)</span><input id="length" type="number" min="0.5" max="60" step="0.5" value="6"></label>
+    </div>
+    <div class="row">
+      <label class="field"><span>Largura</span><select id="width"><option value="320">320 px</option><option value="480" selected>480 px</option><option value="720">720 px</option><option value="0">Original</option></select></label>
+      <label class="field"><span>Quadros por segundo</span><select id="fps"><option>8</option><option selected>12</option><option>20</option></select></label>
+    </div>
+  </div>
+  <label class="field" id="timeBox" hidden><span>Momento do quadro (s)</span><input id="time" type="number" min="0" step="0.1"></label>
+  <label class="field"><span>Nome do arquivo</span><input id="name" type="text"></label>
+  <fieldset>
+    <legend>Onde salvar</legend>
+    <label><input type="radio" name="mode" value="ask"> Perguntar toda vez</label>
+    <label><input type="radio" name="mode" value="folder"> Salvar em Downloads\ <input id="folder" type="text" class="inline" aria-label="Nome da subpasta"></label>
+  </fieldset>
+  <button id="go" class="primary" disabled>Baixar</button>
+  <progress id="progress" max="1" hidden></progress>
+  <div id="status" role="status">Procurando o vídeo…</div>
+  <div id="after" class="row" hidden>
+    <button id="openFolder" type="button">Abrir pasta</button>
+    <button id="closeWindow" type="button">Fechar</button>
+  </div>
+  <script type="module" src="download.js"></script>
+</body>
+</html>

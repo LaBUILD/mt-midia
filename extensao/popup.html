@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  :root { --leve: color-mix(in srgb, CanvasText 7%, transparent); --marcado: color-mix(in srgb, CanvasText 15%, transparent); --apoio: color-mix(in srgb, CanvasText 68%, Canvas); }
+  body { width: 312px; padding: 16px; }
+  header { display: flex; gap: 4px; align-items: center; margin-bottom: 12px; }
+  header h1 { flex: 1; margin: 0; }
+  header button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--apoio); }
+  header button:hover, li button:hover { background: var(--leve); color: CanvasText; }
+  nav { display: flex; gap: 2px; padding: 2px; margin-bottom: 16px; border-radius: 8px; background: var(--leve); }
+  nav button { flex: 1; padding: 6px; border: 0; background: none; color: var(--apoio); }
+  nav button[aria-pressed=true] { background: var(--marcado); color: CanvasText; }
+  nav span { margin-left: 4px; color: var(--apoio); }
+  #list { max-height: 420px; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--apoio); margin: 0 0 4px; }
+  ul + h2 { margin-top: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li button { display: flex; width: calc(100% + 8px); margin: 0 -4px; gap: 12px; align-items: center; text-align: left; padding: 4px 8px 4px 4px; border: 0; border-radius: 8px; background: none; color: CanvasText; }
+  li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li b { display: block; font-weight: 500; }
+  li small { font-size: 13px; color: var(--apoio); }
+  li svg { flex: none; color: var(--apoio); }
+  li button:hover svg { color: CanvasText; }
+  .thumb { width: 80px; height: 48px; flex: none; object-fit: cover; border-radius: 6px; background: #8884; }
+</style></head>
+<body>
+  <header>
+    <h1><img src="icons/48.png" alt="">mt.Midia</h1>
+    <button id="refresh" type="button" title="Atualizar" aria-label="Atualizar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5"/></svg></button>
+    <button id="settings" type="button" title="Onde salvar" aria-label="Onde salvar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14h-.1a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3v-.1a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/></svg></button>
+  </header>
+  <p id="youtubeHint" class="hint" hidden><span id="youtubeLabel"></span> <button id="youtubeOptions" type="button">Configurar</button></p>
+  <nav id="kinds" hidden>
+    <button type="button" data-kind="video"></button>
+    <button type="button" data-kind="image"></button>
+  </nav>
+  <div id="status" role="status"></div>
+  <div id="list"></div>
+  <template id="baixar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg></template>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

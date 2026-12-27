@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>mt.Midia: opções</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h1><img src="icons/48.png" alt="">mt.Midia: opções</h1>
+  <fieldset>
+    <label><input type="radio" name="mode" value="ask"> Perguntar toda vez (padrão)</label>
+    <label><input type="radio" name="mode" value="folder"> Salvar em Downloads\ <input id="folder" type="text" class="inline" aria-label="Nome da subpasta"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Suporte opcional ao YouTube</legend>
+    <p id="youtubeState" role="status">Desativado por padrão.</p>
+    <p class="hint">Ao ativar, a extensão verifica o auxiliar local. Se necessário, prepara um instalador que detecta Python, yt-dlp, FFmpeg e Deno e instala apenas o que faltar pelo WinGet. Use somente mídias autorizadas.</p>
+    <button id="youtubeEnable" type="button">Ativar suporte ao YouTube</button>
+    <button id="youtubeDisable" type="button" hidden>Desativar</button>
+    <button id="youtubeCheck" type="button" hidden>Verificar instalação</button>
+    <button id="youtubeShow" type="button" hidden>Mostrar instalador na pasta</button>
+    <button id="youtubeRepair" type="button" hidden>Baixar instalador novamente</button>
+    <p id="youtubeResult" role="status" class="result" hidden></p>
+    <p class="hint">Desativar não desinstala programas já instalados. O navegador não executa instaladores sozinho; abra o arquivo .cmd uma vez e confirme os avisos do Windows.</p>
+  </fieldset>
+  <div id="status" role="status"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
